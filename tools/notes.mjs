@@ -9,18 +9,25 @@ const [mode = 'local', ...options] = process.argv.slice(2);
 let meetingDate;
 const meetingIndex = options.indexOf('--new-meeting');
 if (meetingIndex !== -1) {
-    const date = options[meetingIndex + 1];
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '')) {
+    const next = options[meetingIndex + 1];
+    const hasDate = next !== undefined && !next.startsWith('--');
+    let date = next;
+    if (!hasDate) {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        date = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
         throw new Error('--new-meeting requires a date in YYYY-MM-DD format.');
     }
     meetingDate = new Date(date + 'T00:00:00Z');
     if (!Number.isFinite(meetingDate.getTime()) || meetingDate.toISOString().slice(0, 10) !== date) {
         throw new Error(`Invalid meeting date: ${date}`);
     }
-    options.splice(meetingIndex, 2);
+    options.splice(meetingIndex, hasDate ? 2 : 1);
 }
 if (!['local', 'share'].includes(mode) || options.some((arg) => !['--no-git', '--no-browser', '--shared'].includes(arg))) {
-    console.error('Usage: node tools/notes.mjs [local|share] [--shared] [--no-git] [--no-browser] [--new-meeting YYYY-MM-DD]');
+    console.error('Usage: node tools/notes.mjs [local|share] [--shared] [--no-git] [--no-browser] [--new-meeting [YYYY-MM-DD]]');
     process.exit(2);
 }
 

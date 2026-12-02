@@ -78,8 +78,8 @@ pixi run notes --shared --no-git
 
 ### Start a weekly sync meeting
 
-Run `pixi run notes --new-meeting 2026-11-04` with the meeting date in
-`YYYY-MM-DD` format. The launcher adds the meeting from the template and updates
+Run `pixi run notes --new-meeting` to add a meeting for today, or pass a date in
+`YYYY-MM-DD` format, e.g. `pixi run notes --new-meeting 2026-11-04`. The launcher adds the meeting from the template and updates
 the Markdown table of contents before opening CollabMD. Running it again for
 the same date preserves the existing meeting. If the quarter's file does not
 exist, the launcher creates it using the latest earlier quarter's template.
